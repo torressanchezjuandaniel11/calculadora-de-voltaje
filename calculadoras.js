@@ -240,3 +240,106 @@ function calcularParalelo() {
         "Ω"
     );
 }
+
+
+function calcularMixto() {
+    const tipo = document.getElementById("mixtaTipo").value;
+    const r1 = Number(document.getElementById("mixtaR1").value);
+    const r2 = Number(document.getElementById("mixtaR2").value);
+    const r3 = Number(document.getElementById("mixtaR3").value);
+
+    if (
+        document.getElementById("mixtaR1").value.trim() === "" ||
+        document.getElementById("mixtaR2").value.trim() === "" ||
+        document.getElementById("mixtaR3").value.trim() === "" ||
+        !Number.isFinite(r1) || !Number.isFinite(r2) ||
+        !Number.isFinite(r3) || r1 <= 0 || r2 <= 0 || r3 <= 0
+    ) {
+        return alert("Introduce tres resistencias mayores que cero.");
+    }
+
+    let equivalente;
+    let pasos = [];
+
+    pasos.push(
+        "Identificamos los valores: R1 = " + formato(r1) +
+        " Ω, R2 = " + formato(r2) +
+        " Ω y R3 = " + formato(r3) + " Ω."
+    );
+
+    if (tipo === "serie-paralelo") {
+        pasos.push(
+            "Identificamos que R1 y R2 están conectadas en paralelo, mientras que R3 está en serie con ese conjunto."
+        );
+
+        pasos.push(
+            "Aplicamos la fórmula de paralelo: RP = (R1 × R2) / (R1 + R2)."
+        );
+
+        const paralelo = (r1 * r2) / (r1 + r2);
+
+        pasos.push(
+            "Sustituimos: RP = (" + formato(r1) + " × " +
+            formato(r2) + ") / (" + formato(r1) +
+            " + " + formato(r2) + ")."
+        );
+
+        pasos.push(
+            "Calculamos el paralelo: RP = " + formato(paralelo) + " Ω."
+        );
+
+        equivalente = paralelo + r3;
+
+        pasos.push(
+            "Sumamos R3 porque está en serie: RT = RP + R3."
+        );
+
+        pasos.push(
+            "Sustituimos: RT = " + formato(paralelo) +
+            " + " + formato(r3) + "."
+        );
+
+    } else {
+        pasos.push(
+            "Identificamos que R1 y R2 están conectadas en serie, y ese conjunto está en paralelo con R3."
+        );
+
+        pasos.push(
+            "Aplicamos la fórmula de serie: RS = R1 + R2."
+        );
+
+        const serie = r1 + r2;
+
+        pasos.push(
+            "Sustituimos: RS = " + formato(r1) +
+            " + " + formato(r2) + "."
+        );
+
+        pasos.push(
+            "Calculamos la serie: RS = " + formato(serie) + " Ω."
+        );
+
+        pasos.push(
+            "Aplicamos paralelo entre RS y R3: RT = (RS × R3) / (RS + R3)."
+        );
+
+        equivalente = (serie * r3) / (serie + r3);
+
+        pasos.push(
+            "Sustituimos: RT = (" + formato(serie) +
+            " × " + formato(r3) + ") / (" +
+            formato(serie) + " + " + formato(r3) + ")."
+        );
+    }
+
+    pasos.push(
+        "Resultado final: RT = " + formato(equivalente) + " Ω."
+    );
+
+    mostrarResultado(
+        "Resolución de circuito mixto",
+        pasos,
+        formato(equivalente),
+        "Ω"
+    );
+}
