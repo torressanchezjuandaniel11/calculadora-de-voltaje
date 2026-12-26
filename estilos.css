@@ -363,3 +363,196 @@ footer p {
         font-size: 65px;
     }
 }
+
+
+/* =====================================
+   CALCULADORAS INTERACTIVAS
+===================================== */
+
+.calculadora-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.calculadora {
+    background: #14223a;
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 15px;
+    padding: 30px;
+    transition: 0.3s;
+}
+
+.calculadora:hover {
+    border-color: #21d4fd;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.calculadora h3 {
+    font-size: 23px;
+    margin-bottom: 10px;
+    color: #f4f8ff;
+}
+
+.calculadora p {
+    color: #a8b6ca;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.calculadora label {
+    display: block;
+    color: #dce9fa;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 15px 0 7px;
+}
+
+.calculadora input,
+.calculadora select {
+    width: 100%;
+    padding: 13px 15px;
+    border-radius: 8px;
+    border: 1px solid #304665;
+    background: #0b1629;
+    color: #ffffff;
+    outline: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.calculadora input:focus,
+.calculadora select:focus {
+    border-color: #21d4fd;
+    box-shadow: 0 0 0 3px rgba(33,212,253,0.12);
+}
+
+.calculadora input::placeholder {
+    color: #71839d;
+}
+
+.calculadora small {
+    display: block;
+    color: #8fa4bf;
+    margin-top: 8px;
+}
+
+.calculadora button {
+    width: 100%;
+    margin-top: 23px;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #168bff, #21d4fd);
+    color: #06101f;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.calculadora button:hover {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+}
+
+/* RESULTADOS */
+
+#resultado {
+    max-width: 1100px;
+    margin: 40px auto 0;
+}
+
+.resultado-tarjeta {
+    background: #101d35;
+    border: 1px solid #21d4fd;
+    border-radius: 15px;
+    padding: 30px;
+    animation: aparecer 0.4s ease;
+}
+
+.resultado-tarjeta h3 {
+    font-size: 25px;
+    margin-bottom: 25px;
+    color: #21d4fd;
+}
+
+.procedimiento h4 {
+    margin-bottom: 18px;
+    font-size: 18px;
+}
+
+.paso {
+    padding: 16px;
+    margin-bottom: 12px;
+    background: #14223a;
+    border-left: 3px solid #168bff;
+    border-radius: 7px;
+}
+
+.paso strong {
+    color: #21d4fd;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.paso p {
+    color: #dce9fa;
+    font-size: 15px;
+}
+
+.resultado-final {
+    margin-top: 25px;
+    padding: 25px;
+    border-radius: 10px;
+    background: rgba(33,212,253,0.08);
+    border: 1px solid rgba(33,212,253,0.3);
+    text-align: center;
+}
+
+.resultado-final span {
+    color: #21d4fd;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.resultado-final h2 {
+    color: #ffffff;
+    font-size: 38px;
+    margin-top: 10px;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 700px) {
+    .calculadora-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .calculadora {
+        padding: 22px;
+    }
+
+    .resultado-tarjeta {
+        padding: 20px;
+    }
+
+    .resultado-final h2 {
+        font-size: 30px;
+    }
+}
