@@ -226,6 +226,30 @@
 
     </div>
 
+    
+<article class="calculadora calculadora-mixta">
+    <h3>🔌 Circuitos mixtos</h3>
+    <p>Resuelve combinaciones de resistencias en serie y paralelo.</p>
+
+    <label for="mixtaTipo">Tipo de conexión</label>
+    <select id="mixtaTipo">
+        <option value="serie-paralelo">Dos resistencias en paralelo y otra en serie</option>
+        <option value="paralelo-serie">Dos resistencias en serie y otra en paralelo</option>
+    </select>
+
+    <label for="mixtaR1">Resistencia R1 (Ω)</label>
+    <input type="number" id="mixtaR1" min="0.001" step="any" placeholder="Ej. 10">
+
+    <label for="mixtaR2">Resistencia R2 (Ω)</label>
+    <input type="number" id="mixtaR2" min="0.001" step="any" placeholder="Ej. 20">
+
+    <label for="mixtaR3">Resistencia R3 (Ω)</label>
+    <input type="number" id="mixtaR3" min="0.001" step="any" placeholder="Ej. 30">
+
+    <button onclick="calcularMixto()">Resolver circuito mixto</button>
+</article>
+
+
     <div id="resultado" aria-live="polite"></div>
 
 </section>
