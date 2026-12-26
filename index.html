@@ -249,6 +249,45 @@
     <button onclick="calcularMixto()">Resolver circuito mixto</button>
 </article>
 
+    
+<div class="analizador-imagen">
+    <div class="titulo-seccion">
+        <span>INTELIGENCIA ARTIFICIAL</span>
+        <h2>Analiza tu circuito con una fotografía</h2>
+        <p>Sube una imagen de tu ejercicio para identificar sus componentes y conexiones.</p>
+    </div>
+
+    <div class="zona-subida">
+        <div class="icono-subida">📷</div>
+        <h3>Selecciona tu ejercicio</h3>
+        <p>Formatos permitidos: JPG, PNG y WEBP. Máximo 8 MB.</p>
+
+        <input
+            type="file"
+            id="imagenCircuito"
+            accept="image/jpeg,image/png,image/webp"
+        >
+
+        <img
+            id="vistaPreviaCircuito"
+            alt="Vista previa del circuito"
+            hidden
+        >
+
+        <button
+            type="button"
+            id="btnAnalizarImagen"
+            onclick="analizarImagen()"
+        >
+            Analizar fotografía
+        </button>
+
+        <p id="estadoAnalisis" aria-live="polite"></p>
+    </div>
+
+    <div id="componentesDetectados"></div>
+</div>
+
 
     <div id="resultado" aria-live="polite"></div>
 
