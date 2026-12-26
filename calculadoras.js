@@ -368,7 +368,7 @@ if (selectorImagen) {
     });
 }
 
-async function analizarImagen() {
+window.analizarImagen = async function () {
     const archivo = selectorImagen.files[0];
     const estado = document.getElementById("estadoAnalisis");
     const boton = document.getElementById("btnAnalizarImagen");
