@@ -343,3 +343,142 @@ function calcularMixto() {
         "Ω"
     );
 }
+
+
+const API_ELECTROFORMULAS = "https://electroformulas-api.onrender.com";
+
+const selectorImagen = document.getElementById("imagenCircuito");
+const vistaPrevia = document.getElementById("vistaPreviaCircuito");
+
+if (selectorImagen) {
+    selectorImagen.addEventListener("change", function () {
+        const archivo = this.files[0];
+
+        if (!archivo) return;
+
+        if (archivo.size > 8 * 1024 * 1024) {
+            alert("La imagen no debe superar los 8 MB.");
+            this.value = "";
+            vistaPrevia.hidden = true;
+            return;
+        }
+
+        vistaPrevia.src = URL.createObjectURL(archivo);
+        vistaPrevia.hidden = false;
+    });
+}
+
+async function analizarImagen() {
+    const archivo = selectorImagen.files[0];
+    const estado = document.getElementById("estadoAnalisis");
+    const boton = document.getElementById("btnAnalizarImagen");
+    const contenedor = document.getElementById("componentesDetectados");
+
+    if (!archivo) {
+        alert("Primero selecciona una fotografía.");
+        return;
+    }
+
+    estado.textContent = "Analizando imagen... espera un momento.";
+    boton.disabled = true;
+    contenedor.innerHTML = "";
+
+    try {
+        const datos = new FormData();
+        datos.append("imagen", archivo);
+
+        const respuesta = await fetch(
+            API_ELECTROFORMULAS + "/analizar",
+            {
+                method: "POST",
+                body: datos
+            }
+        );
+
+        const resultado = await respuesta.json();
+
+        if (!respuesta.ok) {
+            throw new Error(resultado.detail || "Error al analizar.");
+        }
+
+        mostrarComponentesDetectados(resultado);
+
+        estado.textContent = "Análisis recibido. Revisa los valores.";
+
+    } catch (error) {
+        estado.textContent = "No se pudo analizar: " + error.message;
+    } finally {
+        boton.disabled = false;
+    }
+}
+
+function mostrarComponentesDetectados(datos) {
+    const contenedor = document.getElementById("componentesDetectados");
+
+    const componentes = datos.componentes || [];
+
+    if (!componentes.length) {
+        contenedor.textContent =
+            "No se identificaron componentes. Intenta con otra imagen.";
+        return;
+    }
+
+    let html = `
+        <div class="resultado-tarjeta">
+            <h3>Componentes identificados</h3>
+            <p>${datos.descripcion || "Revisa los componentes detectados."}</p>
+            <div id="listaComponentes">
+    `;
+
+    componentes.forEach((componente, indice) => {
+        const nombre = componente.nombre || "Componente";
+        const valor = componente.valor ?? "";
+        const unidad = componente.unidad || "";
+
+        html += `
+            <div class="paso">
+                <label>${nombre} - ${componente.tipo || "Componente"}</label>
+                <input
+                    type="text"
+                    class="valor-detectado"
+                    data-indice="${indice}"
+                    value="${valor}"
+                >
+                <span>${unidad}</span>
+                <small>Confianza: ${componente.confianza || "No indicada"}</small>
+            </div>
+        `;
+    });
+
+    html += `
+            </div>
+            <h4>Conexiones identificadas</h4>
+            <pre>${JSON.stringify(datos.conexiones || [], null, 2)}</pre>
+            <h4>Datos que necesitan revisión</h4>
+            <pre>${JSON.stringify(datos.datos_dudosos || [], null, 2)}</pre>
+            <button onclick="confirmarComponentes()">
+                Confirmar componentes
+            </button>
+        </div>
+    `;
+
+    contenedor.innerHTML = html;
+}
+
+function confirmarComponentes() {
+    const valores = document.querySelectorAll(".valor-detectado");
+
+    const componentes = Array.from(valores).map(input => ({
+        indice: Number(input.dataset.indice),
+        valor: input.value.trim()
+    }));
+
+    if (componentes.some(componente => componente.valor === "")) {
+        alert("Completa todos los valores antes de confirmar.");
+        return;
+    }
+
+    alert("Componentes confirmados. El siguiente paso será resolver el circuito.");
+    console.log("Componentes confirmados:", componentes);
+}
+
